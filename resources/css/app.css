@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-primary: #7f1d1d;
+    --color-brand-secondary: #0a0a0a;
+    --color-brand-accent: #dc2626;
+    --color-brand-surface: #111111;
+    --color-brand-surface-soft: #18181b;
+    --color-brand-border: #27272a;
+    --color-brand-text: #fafafa;
+    --color-brand-muted: #a1a1aa;
+    --shadow-brand-glow: 0 0 0 1px rgba(220, 38, 38, 0.12), 0 20px 50px rgba(127, 29, 29, 0.35);
+}
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --app-bg: #0a0a0a;
+        --app-bg-soft: #111111;
+        --app-surface: #09090b;
+        --app-surface-soft: #18181b;
+        --app-border: #27272a;
+        --app-text: #fafafa;
+        --app-muted: #a1a1aa;
+        --app-grid-line: rgba(255, 255, 255, 0.02);
+        --app-radial: rgba(127, 29, 29, 0.28);
+    }
+
+    :root[data-theme='light'] {
+        color-scheme: light;
+        --app-bg: #f8fafc;
+        --app-bg-soft: #ffffff;
+        --app-surface: #ffffff;
+        --app-surface-soft: #f4f4f5;
+        --app-border: #d4d4d8;
+        --app-text: #09090b;
+        --app-muted: #52525b;
+        --app-grid-line: rgba(0, 0, 0, 0.05);
+        --app-radial: rgba(220, 38, 38, 0.16);
+    }
+
+    body {
+        @apply antialiased;
+        background-color: var(--app-bg);
+        color: var(--app-text);
+        background-image:
+            radial-gradient(circle at top, var(--app-radial), transparent 30%),
+            linear-gradient(to bottom, var(--app-bg), var(--app-bg-soft));
+    }
+}
+
+@layer components {
+    .bg-grid-premium {
+        background-image:
+            linear-gradient(var(--app-grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--app-grid-line) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
+    .panel {
+        @apply rounded-2xl backdrop-blur;
+        border: 1px solid var(--app-border);
+        background: color-mix(in srgb, var(--app-surface) 82%, transparent);
+    }
+
+    .panel-soft {
+        @apply rounded-2xl backdrop-blur;
+        border: 1px solid var(--app-border);
+        background: color-mix(in srgb, var(--app-surface-soft) 85%, transparent);
+    }
+
+    .section-shell {
+        @apply mx-auto w-full max-w-7xl px-6 lg:px-8;
+    }
+
+    .text-muted {
+        color: var(--app-muted);
+    }
+
+    .text-gradient {
+        @apply bg-gradient-to-r from-red-200 via-red-500 to-red-700 bg-clip-text text-transparent;
+    }
+
+    .border-premium {
+        @apply border border-red-900/40;
+    }
+
+    .shadow-glow {
+        box-shadow: var(--shadow-brand-glow);
+    }
+
+    .app-input {
+        border: 1px solid var(--app-border);
+        background: var(--app-surface);
+        color: var(--app-text);
+    }
+
+    .app-chip {
+        border: 1px solid var(--app-border);
+        background: var(--app-surface-soft);
+        color: var(--app-muted);
+    }
+
+    .app-header {
+        border-bottom: 1px solid var(--app-border);
+        background: color-mix(in srgb, var(--app-surface) 72%, transparent);
+    }
+}
+
+@layer utilities {
+    .app-text {
+        color: var(--app-text);
+    }
+
+    .app-muted {
+        color: var(--app-muted);
+    }
+
+    .app-surface {
+        background-color: var(--app-surface);
+    }
+
+    .app-surface-soft {
+        background-color: var(--app-surface-soft);
+    }
+
+    .app-border {
+        border-color: var(--app-border);
+    }
+
+    .app-gradient-surface {
+        background-image: linear-gradient(to bottom right, var(--app-surface-soft), var(--app-surface));
+    }
+}
