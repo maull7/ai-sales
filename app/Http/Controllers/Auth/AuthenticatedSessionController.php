@@ -20,6 +20,7 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
         $request->session()->regenerate();
+        $request->session()->forget(['public_mode_locked', 'public_mode_return_url']);
 
         return redirect()->intended(route('dashboard'));
     }

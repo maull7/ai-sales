@@ -1,3 +1,7 @@
+@props([
+    'publicMode' => false,
+])
+
 <header
     x-data="{ open: false }"
     class="app-header sticky top-0 z-50 backdrop-blur"
@@ -5,7 +9,7 @@
     <div class="section-shell flex items-center justify-between py-4">
 
         {{-- Logo --}}
-        <a href="{{ route('home') }}" class="flex items-center gap-3">
+        <a href="{{ $publicMode ? 'javascript:void(0)' : route('home') }}" class="flex items-center gap-3">
             <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-red-900 text-sm font-bold text-white">
                 SA
             </span>
@@ -17,8 +21,10 @@
 
         {{-- Desktop nav --}}
         <nav class="hidden items-center gap-4 md:flex">
-            <a href="#features" class="app-muted text-sm transition hover:opacity-80">Features</a>
-            <a href="#pricing"  class="app-muted text-sm transition hover:opacity-80">Pricing</a>
+            @if (! $publicMode)
+                <a href="#features" class="app-muted text-sm transition hover:opacity-80">Features</a>
+                <a href="#pricing"  class="app-muted text-sm transition hover:opacity-80">Pricing</a>
+            @endif
 
             <button type="button" @click="toggle()"
                 class="app-chip rounded-full px-3 py-1 text-sm font-medium transition hover:opacity-85">
@@ -26,12 +32,18 @@
                 <span x-show="theme === 'light'">Dark</span>
             </button>
 
-            @auth
-                <a href="{{ route('dashboard') }}"><x-ui.button variant="secondary">Dashboard</x-ui.button></a>
+            @if ($publicMode)
+                <span class="app-chip rounded-full px-3 py-1 text-xs uppercase tracking-[0.2em]">
+                    Published Funnel
+                </span>
             @else
-                <a href="{{ route('login') }}"><x-ui.button variant="ghost">Login</x-ui.button></a>
-                <a href="{{ route('register') }}"><x-ui.button>Start Free</x-ui.button></a>
-            @endauth
+                @auth
+                    <a href="{{ route('dashboard') }}"><x-ui.button variant="secondary">Dashboard</x-ui.button></a>
+                @else
+                    <a href="{{ route('login') }}"><x-ui.button variant="ghost">Login</x-ui.button></a>
+                    <a href="{{ route('register') }}"><x-ui.button>Start Free</x-ui.button></a>
+                @endauth
+            @endif
         </nav>
 
         {{-- Mobile hamburger --}}
@@ -52,7 +64,8 @@
     </div>
 
     {{-- Mobile menu --}}
-    <div
+    @if (! $publicMode)
+        <div
         x-show="open"
         x-transition:enter="transition duration-150 ease-out"
         x-transition:enter-start="-translate-y-2 opacity-0"
@@ -99,5 +112,6 @@
                 </a>
             @endauth
         </div>
-    </div>
+        </div>
+    @endif
 </header>

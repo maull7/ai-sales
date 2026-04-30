@@ -21,6 +21,7 @@ class RegisteredUserController extends Controller
         $user = User::create($request->validated());
 
         Auth::login($user);
+        $request->session()->forget(['public_mode_locked', 'public_mode_return_url']);
 
         return redirect()->route('dashboard');
     }

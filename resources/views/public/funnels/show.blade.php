@@ -1,6 +1,7 @@
 @extends('layouts.marketing')
 
 @section('title', $funnel->name . ' | Sales AI')
+@section('public_mode', '1')
 
 @section('content')
     @php
@@ -31,6 +32,9 @@
             <x-ui.card class="p-8">
                 <h2 class="app-text text-2xl font-semibold">Book your strategy call</h2>
                 <p class="app-muted mt-2">Isi data berikut dan tim kami akan menghubungi Anda.</p>
+                <p class="mt-3 inline-flex rounded-full border border-red-900/40 bg-red-950/25 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-red-300">
+                    Published Page
+                </p>
 
                 <form method="POST" action="{{ route('funnels.public.leads.store', $funnel) }}" class="mt-6 space-y-4">
                     @csrf

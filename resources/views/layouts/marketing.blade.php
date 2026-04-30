@@ -17,8 +17,11 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body x-data="themeStore()" x-init="init()" class="min-h-screen">
+        @php
+            $publicMode = trim($__env->yieldContent('public_mode')) === '1';
+        @endphp
         <div class="bg-grid-premium min-h-screen">
-            <x-layout.navbar />
+            <x-layout.navbar :public-mode="$publicMode" />
             @yield('content')
         </div>
     </body>
