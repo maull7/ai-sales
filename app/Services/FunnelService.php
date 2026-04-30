@@ -55,7 +55,7 @@ class FunnelService
             ],
         ]);
 
-        $this->storeSalesPageRevision($user, $data, $generatedContent);
+        $this->storeSalesPageRevision($funnel, $user, $data, $generatedContent);
 
         return $funnel->load(['pages', 'leads']);
     }
@@ -103,7 +103,7 @@ class FunnelService
             ],
         ]);
 
-        $this->storeSalesPageRevision($funnel->user, $data, $generatedContent);
+        $this->storeSalesPageRevision($funnel, $funnel->user, $data, $generatedContent);
 
         return $funnel->load(['pages', 'leads']);
     }
@@ -165,13 +165,15 @@ class FunnelService
      * } $data
      * @param array<string, mixed>|null $generatedContent
      */
-    private function storeSalesPageRevision(User $user, array $data, ?array $generatedContent): void
+    private function storeSalesPageRevision(Funnel $funnel, User $user, array $data, ?array $generatedContent): void
     {
         SalesPage::create([
             'user_id' => $user->id,
             'product_name' => $data['product_name'],
             'style_template' => $data['style_template'],
-            'input_data' => $data,
+            'input_data' => array_merge($data, [
+                'funnel_id' => $funnel->id,
+            ]),
             'content_json' => $generatedContent ?? [
                 'headline' => $data['headline'] ?? $data['product_name'],
                 'subheadline' => $data['subheadline'] ?? '',
