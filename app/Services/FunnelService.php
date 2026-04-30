@@ -40,17 +40,15 @@ class FunnelService
             'published_at'          => $data['status'] === 'published' ? now() : null,
         ]);
 
-        $generatedContent = $this->extractGeneratedContent($data);
-
         $funnel->pages()->create([
             'title' => 'Landing Page',
             'slug' => 'landing-page',
             'position' => 1,
             'content' => [
                 'hero_badge' => 'High-converting funnel',
-                'hero_title' => $data['headline'],
-                'hero_subtitle' => $data['subheadline'],
-                'cta_label' => $data['cta_label'],
+                'hero_title' => $headline,
+                'hero_subtitle' => $subheadline,
+                'cta_label' => $ctaLabel,
                 'style_template' => $data['style_template'],
                 'benefits' => $data['features'],
                 'generated' => $generatedContent,
@@ -96,9 +94,9 @@ class FunnelService
         $funnel->pages()->where('slug', 'landing-page')->update([
             'content' => [
                 'hero_badge' => 'High-converting funnel',
-                'hero_title' => $data['headline'],
-                'hero_subtitle' => $data['subheadline'],
-                'cta_label' => $data['cta_label'],
+                'hero_title' => $headline,
+                'hero_subtitle' => $subheadline,
+                'cta_label' => $ctaLabel,
                 'style_template' => $data['style_template'],
                 'benefits' => $data['features'],
                 'generated' => $generatedContent,
@@ -175,11 +173,11 @@ class FunnelService
             'style_template' => $data['style_template'],
             'input_data' => $data,
             'content_json' => $generatedContent ?? [
-                'headline' => $data['headline'],
-                'subheadline' => $data['subheadline'],
+                'headline' => $data['headline'] ?? $data['product_name'],
+                'subheadline' => $data['subheadline'] ?? '',
                 'benefits' => $data['features'],
                 'features' => $data['features'],
-                'CTA' => $data['cta_label'],
+                'CTA' => $data['cta_label'] ?? 'Get Started',
             ],
         ]);
     }
