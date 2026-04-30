@@ -14,7 +14,7 @@ class EnsureNotInPublicMode
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->session()->boolean('public_mode_locked')) {
+        if ((bool) $request->session()->get('public_mode_locked')) {
             $fallbackUrl = $request->session()->get('public_mode_return_url', route('home'));
 
             return new RedirectResponse($fallbackUrl, 302, [
